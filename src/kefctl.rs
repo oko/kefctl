@@ -25,7 +25,7 @@ struct Args {
     /// Use the left speaker as the primary
     #[arg(short = 'P', long = "primary")]
     primary: Option<Inverse>,
-    /// Use the left speaker as the primary
+    /// Power state of the speakers
     #[arg(short = 'o', long = "power")]
     power: Option<Power>,
     /// Get speaker source settings
