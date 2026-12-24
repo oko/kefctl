@@ -5,31 +5,31 @@ use std::net::{IpAddr, SocketAddr};
 
 /// Control program for KEF LSX and similar speakers
 #[derive(Parser, Debug)]
-#[clap(author, version, about, long_about = None)]
+#[command(author, version, about, long_about = None)]
 struct Args {
     /// IP address of the KEF speakers to control
-    #[clap(short = 'i', long = "ip", value_parser)]
+    #[arg(short = 'i', long = "ip")]
     ip: IpAddr,
     /// TCP port of the KEF speakers to control
-    #[clap(short = 'p', long = "port", value_parser, default_value = "50001")]
+    #[arg(short = 'p', long = "port", default_value = "50001")]
     port: u16,
     /// Source input
-    #[clap(short = 's', long = "source", value_parser)]
+    #[arg(short = 's', long = "source")]
     source: Option<Source>,
     /// Standby duration
-    #[clap(short = 'S', long = "standby", value_parser)]
+    #[arg(short = 'S', long = "standby")]
     standby: Option<Standby>,
     /// Volume 0-100
-    #[clap(short = 'v', long = "volume", value_parser)]
+    #[arg(short = 'v', long = "volume")]
     volume: Option<Volume>,
     /// Use the left speaker as the primary
-    #[clap(short = 'P', long = "primary", value_parser)]
+    #[arg(short = 'P', long = "primary")]
     primary: Option<Inverse>,
     /// Use the left speaker as the primary
-    #[clap(short = 'o', long = "power", value_parser)]
+    #[arg(short = 'o', long = "power")]
     power: Option<Power>,
     /// Get speaker source settings
-    #[clap(short = 'g', long = "get", value_parser)]
+    #[arg(short = 'g', long = "get")]
     get: bool,
 }
 
