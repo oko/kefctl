@@ -2,10 +2,10 @@ pub mod discovery;
 
 use log::debug;
 use simple_error::SimpleError;
+use std::fmt;
 use std::io::{self, Read, Write};
 use std::net::{SocketAddr, TcpStream};
 use std::str::FromStr;
-use std::string::ToString;
 
 #[derive(clap::ValueEnum, Debug, Copy, Clone, Eq, PartialEq)]
 pub enum Source {
@@ -63,15 +63,16 @@ impl FromStr for Source {
     }
 }
 
-impl ToString for Source {
-    fn to_string(&self) -> String {
-        match *self {
-            Self::Wifi => "wifi".to_string(),
-            Self::Bluetooth => "bluetooth".to_string(),
-            Self::Aux => "aux".to_string(),
-            Self::Opt => "opt".to_string(),
-            Self::Usb => "usb".to_string(),
-        }
+impl fmt::Display for Source {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let s = match *self {
+            Self::Wifi => "wifi",
+            Self::Bluetooth => "bluetooth",
+            Self::Aux => "aux",
+            Self::Opt => "opt",
+            Self::Usb => "usb",
+        };
+        f.write_str(s)
     }
 }
 
@@ -157,11 +158,11 @@ impl Volume {
         if val > 100 {
             val = 100
         }
-        return Volume { level: val };
+        Volume { level: val }
     }
 
     pub fn to_bytes(&self) -> Vec<u8> {
-        return [0x53, 0x25, 0x81, self.level, 0x1a].to_vec();
+        [0x53, 0x25, 0x81, self.level, 0x1a].to_vec()
     }
 }
 

@@ -92,11 +92,10 @@ async fn main() {
     };
 
     // Set volume if specified
-    match args.volume {
-        Some(vol) => match Command::SetVolume(vol).execute(&sa) {
+    if let Some(vol) = args.volume {
+        match Command::SetVolume(vol).execute(&sa) {
             Ok(_) => eprintln!("successfully set volume"),
             Err(e) => eprintln!("error setting volume: {}", e),
-        },
-        None => {}
+        }
     }
 }

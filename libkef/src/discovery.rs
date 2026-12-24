@@ -33,10 +33,7 @@ async fn check_device(url: &Url) -> Option<String> {
         Err(_) => return None,
     };
     let dev = root.get_child("device")?;
-    match get_serial(dev) {
-        Some(serial) => Some(serial),
-        None => None,
-    }
+    get_serial(dev)
 }
 
 /// Discover
@@ -57,21 +54,18 @@ pub async fn discover(timeout: Duration) -> Option<HashMap<Url, String>> {
                 match response {
                     Ok(resp) => {
                         let loc = resp.location();
-                        debug!("got SSDP response pointing to {}", &loc);
+                        debug!("got SSDP response pointing to {}", loc);
                         match Url::parse(resp.location()) {
                             Ok(u) => {
                                 if devices.contains(&u) {
-                                    debug!("already crawled {}, skipping", &loc);
+                                    debug!("already crawled {}, skipping", loc);
                                     continue;
                                 };
                                 info!("checking {}", resp.location());
-                                match check_device(&u).await {
-                                    Some(sn) => {
-                                        debug!("found KEF device {} at {}", &sn, &loc);
-                                        speakers.insert(u.clone(), sn);
-                                    }
-                                    None => (),
-                                };
+                                if let Some(sn) = check_device(&u).await {
+                                    debug!("found KEF device {} at {}", sn, loc);
+                                    speakers.insert(u.clone(), sn);
+                                }
                                 devices.insert(u);
                             }
                             Err(_) => continue,
