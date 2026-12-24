@@ -217,13 +217,19 @@ impl Command {
         let mut conn = TcpStream::connect(sa)?;
         let wbuf = self.to_bytes();
         debug!("write to speaker: {:#X?}", wbuf);
-        conn.write(wbuf.as_slice())?;
+        conn.write_all(wbuf.as_slice())?;
         let mut rbuf: [u8; 8] = [0; 8];
-        conn.read(rbuf.as_mut_slice())?;
-        debug!("read from speaker: {:#X?}", rbuf);
+        let n = conn.read(rbuf.as_mut_slice())?;
+        debug!("read from speaker: {:#X?}", &rbuf[..n]);
 
         match *self {
             Self::GetSource => {
+                if n < 4 {
+                    return Err(io::Error::new(
+                        io::ErrorKind::UnexpectedEof,
+                        format!("short response from speaker: {} bytes", n),
+                    ));
+                }
                 let bits = rbuf[3];
                 let (power, inverse, standby, source) = bitmask_to_source_config(bits);
                 io::Result::Ok(CommandResult::GotSource(power, inverse, standby, source))
