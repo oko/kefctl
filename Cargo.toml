@@ -2,6 +2,9 @@
 name = "kefctl"
 version = "0.1.0"
 edition = "2021"
+description = "Command-line control and discovery for KEF wireless speakers"
+license = "MIT"
+repository = "https://github.com/oko/kefctl"
 
 [[bin]]
 name = "kefctl"

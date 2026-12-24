@@ -2,6 +2,9 @@
 name = "libkef"
 version = "0.1.0"
 edition = "2021"
+description = "Library to control and discover KEF wireless speakers"
+license = "MIT"
+repository = "https://github.com/oko/kefctl"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 

@@ -5,7 +5,7 @@ use std::net::{IpAddr, SocketAddr};
 
 /// Control program for KEF LSX and similar speakers
 #[derive(Parser, Debug)]
-#[command(author, version, about, long_about = None)]
+#[command(author, version, long_about = None)]
 struct Args {
     /// IP address of the KEF speakers to control
     #[arg(short = 'i', long = "ip")]
