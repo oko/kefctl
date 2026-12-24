@@ -48,7 +48,8 @@ pub async fn discover(timeout: Duration) -> Option<HashMap<Url, String>> {
     // 2. check if they've already been searched in `devices` set
     // 3. if not, poll their `Location` URL and get UPnP metadata
     // 4. if UPnP manufacturer is KEF, assume it's a speaker and try to fetch serial number
-    match ssdp_client::search(&search_target, timeout, 2).await {
+    // multicast TTL 1 keeps the OS default that ssdp-client 1.x used
+    match ssdp_client::search(&search_target, timeout, 2, Some(1)).await {
         Ok(mut resp) => {
             while let Some(response) = resp.next().await {
                 match response {
