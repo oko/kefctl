@@ -33,10 +33,7 @@ async fn check_device(url: &Url) -> Option<String> {
         Err(_) => return None,
     };
     let dev = root.get_child("device")?;
-    match get_serial(dev) {
-        Some(serial) => Some(serial),
-        None => None,
-    }
+    get_serial(dev)
 }
 
 /// Discover
@@ -51,27 +48,25 @@ pub async fn discover(timeout: Duration) -> Option<HashMap<Url, String>> {
     // 2. check if they've already been searched in `devices` set
     // 3. if not, poll their `Location` URL and get UPnP metadata
     // 4. if UPnP manufacturer is KEF, assume it's a speaker and try to fetch serial number
-    match ssdp_client::search(&search_target, timeout, 2).await {
+    // multicast TTL 1 keeps the OS default that ssdp-client 1.x used
+    match ssdp_client::search(&search_target, timeout, 2, Some(1)).await {
         Ok(mut resp) => {
             while let Some(response) = resp.next().await {
                 match response {
                     Ok(resp) => {
                         let loc = resp.location();
-                        debug!("got SSDP response pointing to {}", &loc);
+                        debug!("got SSDP response pointing to {}", loc);
                         match Url::parse(resp.location()) {
                             Ok(u) => {
                                 if devices.contains(&u) {
-                                    debug!("already crawled {}, skipping", &loc);
+                                    debug!("already crawled {}, skipping", loc);
                                     continue;
                                 };
                                 info!("checking {}", resp.location());
-                                match check_device(&u).await {
-                                    Some(sn) => {
-                                        debug!("found KEF device {} at {}", &sn, &loc);
-                                        speakers.insert(u.clone(), sn);
-                                    }
-                                    None => (),
-                                };
+                                if let Some(sn) = check_device(&u).await {
+                                    debug!("found KEF device {} at {}", sn, loc);
+                                    speakers.insert(u.clone(), sn);
+                                }
                                 devices.insert(u);
                             }
                             Err(_) => continue,

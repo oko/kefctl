@@ -2,13 +2,14 @@ use clap::Parser;
 use log::{error, info};
 use std::time::Duration;
 
+/// Discover KEF speakers on the local network via SSDP
 #[derive(Parser, Debug)]
-#[clap(name = "kefdisc")]
-#[clap(author, version, about, long_about = None)]
+#[command(name = "kefdisc")]
+#[command(author, version, long_about = None)]
 struct Args {
-    #[clap(short = 't', long = "timeout")]
+    #[arg(short = 't', long = "timeout")]
     timeout: u64,
-    #[clap(short = 's', long = "serial")]
+    #[arg(short = 's', long = "serial")]
     serial: Option<String>,
 }
 

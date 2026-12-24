@@ -17,6 +17,7 @@ Run `cargo build` or `cargo run --bin kefctl -- --help`.
 Discover devices on network:
 
 ```
+$ cargo run --bin kefdisc -- -t 1
 192.168.1.100   123456789ABC
 [2022-09-24T00:20:41Z INFO  kefdisc] discovered 1 speakers in 1 seconds
 ```
@@ -30,23 +31,21 @@ cargo run --bin kefctl -- -i 192.168.1.100 -s aux -v 100 -P left -S s60 -o on
 ### Help output
 
 ```
-kefctl 0.1.0
 Control program for KEF LSX and similar speakers
 
-USAGE:
-    kefctl.exe [OPTIONS] --ip <IP>
+Usage: kefctl.exe [OPTIONS] --ip <IP>
 
-OPTIONS:
-    -g, --get                  Get speaker source settings
-    -h, --help                 Print help information
-    -i, --ip <IP>              IP address of the KEF speakers to control
-    -o, --power <POWER>        Use the left speaker as the primary [possible values: on, off]
-    -p, --port <PORT>          TCP port of the KEF speakers to control [default: 50001]
-    -P, --primary <PRIMARY>    Use the left speaker as the primary [possible values: right, left]
-    -s, --source <SOURCE>      Source input [possible values: wifi, bluetooth, aux, opt, usb]
-    -S, --standby <STANDBY>    Standby duration [possible values: s0, s20, s60]
-    -v, --volume <VOLUME>      Volume 0-100
-    -V, --version              Print version information
+Options:
+  -i, --ip <IP>            IP address of the KEF speakers to control
+  -p, --port <PORT>        TCP port of the KEF speakers to control [default: 50001]
+  -s, --source <SOURCE>    Source input [possible values: wifi, bluetooth, aux, opt, usb]
+  -S, --standby <STANDBY>  Standby duration [possible values: s0, s20, s60]
+  -v, --volume <VOLUME>    Volume 0-100
+  -P, --primary <PRIMARY>  Use the left speaker as the primary [possible values: right, left]
+  -o, --power <POWER>      Power state of the speakers [possible values: on, off]
+  -g, --get                Get speaker source settings
+  -h, --help               Print help
+  -V, --version            Print version
 ```
 
 ```
