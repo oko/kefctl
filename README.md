@@ -6,9 +6,9 @@
 
 ## Building
 
-Check out `github.com/oko/libkef` in a sibling directory. Crating and dependency fixes will happen Soon(TM).
+`libkef` is in the `libkef/` folder of this repo, as a Cargo workspace member.
 
-Once checked out, then `cargo build` or `cargo run --bin kefctl -- --help`.
+Run `cargo build` or `cargo run --bin kefctl -- --help`.
 
 ## Usage
 
